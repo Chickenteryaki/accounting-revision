@@ -5,6 +5,8 @@ Art.add(({TAU,cl,mix,out,io,back,at,rnd,smo,kf,way,ell,cap,num,plot,CALM,S,API})
  const go=(a,st,key,ms=750)=>{const n=(st.n_=(st.n_||0)+1);if(CALM){st[key]=1;return}const t0=performance.now();st[key]=0;const f=now=>{if(st.n_!==n||!a.cv.isConnected)return;st[key]=cl((now-t0)/ms);a.draw();if(st[key]<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
  // ---- pieces
  const coin=(p,x,y,r,f='hue2',a=1)=>{p.ball(x,y,r,f,a);p.circ(x,y,r*.72,{s:'pan',w:r*.1,a:.75*a});p.text('£',x,y+r*.06,{z:r*1.1,b:800,f:'pan',a})};
+ // the pieces of a celebration: coins
+ API.piece=(p,x,y,h,z,f,a=1)=>coin(p,x,y,z*1.15,f,a);
  const pile=(p,x,y,n,w=22,f='hue2')=>{for(let i=0;i<n;i++){const Y=y-i*5.4;ell(p,x,Y,w/2,w*.17,{f,s:'ink',w:1.3});}};
  const paper=(p,x,y,w,h,ttl,o={})=>{p.rect(x-w/2,y-h/2,w,h,6,{f:'pan',s:o.s||'ink',w:o.w||2,a:o.a});p.rect(x-w/2,y-h/2,w,o.hh||17,6,{f:o.f||'hue',a:o.a});if(ttl)p.text(ttl,x,y-h/2+(o.hh||17)/2+.5,{z:o.z||11,b:750,f:'pan',a:o.a})};
  const crate=(p,x,y,z,f='#c98a4a',a=1)=>{p.rect(x-z/2,y-z/2,z,z,z*.12,{f,s:'ink',w:1.6,a});p.line(x-z/2,y-z*.12,x+z/2,y-z*.12,{w:1.4,a:.6*a});p.rect(x-z*.12,y-z/2,z*.24,z*.38,1,{f:'pan',a:.7*a})};
@@ -24,7 +26,7 @@ Art.add(({TAU,cl,mix,out,io,back,at,rnd,smo,kf,way,ell,cap,num,plot,CALM,S,API})
  const npv=(r,c,n,C)=>{let s=-C;for(let i=1;i<=n;i++)s+=c/(1+r)**i;return s};
  const R={
  // ------------------------------------------------------------ topic cards
- 1:{d:9,cyc:1,pose:1.6,f(p,t){const N=['Balance','Income','Cash'],F=['hue','hue2','g3'],k=Math.floor(t/3),u=io(cl((t%3-2.3)/.7));[2,1,0].forEach(i=>{const z=i-u,j=(k+i)%3,a=i===0?1-u:1,x=96+z*30-(i===0?u*60:0)*1,y=65-z*7;if(a<=0)return;p.on(x,y,z*.05,1-z*.07,()=>{paper(p,0,0,84,98,N[j],{f:F[j],a,hh:20,z:12.5});for(let r=0;r<4;r++){p.line(-32,-16+r*15,-32+34-r*4,-16+r*15,{s:'line',w:4,a});p.line(14,-16+r*15,32,-16+r*15,{s:F[j],w:4,a:a*.8})}})})}},
+ 1:{b:[-8,-3,248,133],d:9,cyc:1,pose:1.6,f(p,t){const N=['Balance','Income','Cash'],F=['hue','hue2','g3'],k=Math.floor(t/3),u=io(cl((t%3-2.3)/.7));[2,1,0].forEach(i=>{const z=i-u,j=(k+i)%3,a=i===0?1-u:1,x=96+z*30-(i===0?u*36:0),y=65-z*7;if(a<=0)return;p.on(x,y,z*.05,1-z*.07,()=>{paper(p,0,0,84,98,N[j],{f:F[j],a,hh:20,z:12.5});for(let r=0;r<4;r++){p.line(-32,-16+r*15,-32+34-r*4,-16+r*15,{s:'line',w:4,a});p.line(14,-16+r*15,32,-16+r*15,{s:F[j],w:4,a:a*.8})}})})}},
  2:{d:8,cyc:1,pose:2,f(p,t){const u=t/8*TAU,a=.13*Math.sin(u)*Math.cos(u*.5)**2,[A,B]=beam(p,120,28,66,a,1);const n=2+Math.round(1+Math.sin(u));for(let i=0;i<n;i++){coin(p,A[0]-12+i*12-(n-2)*6,A[1]-7-(i%2)*5,7.5);coin(p,B[0]-12+i*12-(n-2)*6,B[1]-7-(i%2)*5,7.5,i?'g3':'hue2')}}},
  3:{d:9,cyc:1,pose:6.4,f(p,t){const L=[['g4',.36],['g3',.22],['g5',.12],['hue2',.08]],e=1-at(t,8.2,.7);let a=-PI/2;const S0=a;L.forEach(([f,s],i)=>{const u=at(t,1+i*1.4,.9)*e,m=a+s*PI,d=u*13;p.pie(120+Math.cos(m)*d,65+Math.sin(m)*d,44,a,a+s*TAU,{f:u>0?f:'soft',s:'pan',w:2,flat:1,a:1-.45*u});a+=s*TAU});p.pie(120,65,44+4*at(t,6.4,.5,back)*e,a,S0+TAU,{f:'hue',s:'pan',w:2,flat:1});p.text('£',120+24*Math.cos(a+.11*TAU),65+24*Math.sin(a+.11*TAU),{z:20,b:800,f:'pan'})}},
  4:{d:8,cyc:1,pose:1,f(p,t){const c=[120,96],u=.62*Math.sin(t/8*TAU)+.16*Math.sin(t/8*TAU*3),q=a=>-PI/2+a;p.arc(...c,66,q(-1.25),q(1.25),{s:'line',w:15});p.arc(...c,66,q(-.75),q(.75),{s:'hue',w:15});p.arc(...c,66,q(1),q(1.25),{s:'bad',w:15});p.line(...c,c[0]+56*Math.sin(u),c[1]-56*Math.cos(u),{w:5});p.circ(...c,8,{f:'hue2',s:'ink',w:2});p.text('low',38,112,{z:12,f:'mut'});p.text('high',202,112,{z:12,f:'mut'})}},
